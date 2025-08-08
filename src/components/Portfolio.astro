@@ -1,0 +1,107 @@
+---
+interface PortfolioItem {
+  title: string;
+  category: string;
+  description: string;
+  image?: string;
+  tags: string[];
+}
+
+const portfolioItems: PortfolioItem[] = [
+  {
+    title: 'Broches Corporativos',
+    category: 'Broches Publicitarios',
+    description: 'Serie de broches para empresa tecnológica',
+    tags: ['Diseño Corporativo', 'Broches', 'Branding']
+  },
+  {
+    title: 'Tarjetas de Presentación',
+    category: 'Papelería',
+    description: 'Tarjetas premium con acabados especiales',
+    tags: ['Tarjetas', 'Foil Dorado', 'Premium']
+  },
+  {
+    title: 'Vinilos para Vehículos',
+    category: 'Stickers y Vinilos',
+    description: 'Vinilos personalizados para flota comercial',
+    tags: ['Vinilos', 'Vehículos', 'Gran Formato']
+  },
+  {
+    title: 'Banner Evento',
+    category: 'Banners',
+    description: 'Banner roll-up para conferencia empresarial',
+    tags: ['Banners', 'Eventos', 'Corporativo']
+  },
+  {
+    title: 'Packaging Personalizado',
+    category: 'Empaques',
+    description: 'Cajas y empaques para producto gourmet',
+    tags: ['Packaging', 'Lujo', 'Gourmet']
+  },
+  {
+    title: 'Material Promocional',
+    category: 'Promocional',
+    description: 'Kit completo de material promocional',
+    tags: ['Promocional', 'Kit', 'Eventos']
+  }
+];
+---
+
+<section id="portafolio" class="bg-gray-50 py-16">
+  <div class="mx-auto max-w-7xl px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-brand-primary mb-4">Mi Portafolio</h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        Aquí puedes ver algunos de mis trabajos más recientes. Cada proyecto es único y diseñado específicamente 
+        para las necesidades de mis clientes.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {portfolioItems.map((item) => (
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="aspect-square bg-gradient-to-br from-brand-primary/20 to-brand-accent/20 flex items-center justify-center relative overflow-hidden">
+            <div class="text-6xl opacity-60 group-hover:scale-110 transition-transform duration-300">
+              {item.category === 'Broches Publicitarios' && '🎯'}
+              {item.category === 'Papelería' && '💼'}
+              {item.category === 'Stickers y Vinilos' && '🏷️'}
+              {item.category === 'Banners' && '📢'}
+              {item.category === 'Empaques' && '📦'}
+              {item.category === 'Promocional' && '🎁'}
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-semibold text-brand-accent">{item.category}</span>
+              <button class="text-brand-primary hover:text-brand-neutral transition-colors">
+                <span class="text-lg">👁️</span>
+              </button>
+            </div>
+            
+            <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-brand-primary transition-colors">
+              {item.title}
+            </h3>
+            
+            <p class="text-gray-600 mb-4">{item.description}</p>
+            
+            <div class="flex flex-wrap gap-2">
+              {item.tags.map((tag) => (
+                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <button class="bg-brand-accent text-white px-8 py-3 rounded-lg hover:bg-brand-neutral transition-colors font-semibold">
+        Ver más trabajos
+      </button>
+    </div>
+  </div>
+</section>

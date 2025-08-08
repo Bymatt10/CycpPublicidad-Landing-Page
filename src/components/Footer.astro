@@ -1,0 +1,69 @@
+---
+const socialLinks = [
+  { name: 'Facebook', icon: '📘', url: '#' },
+  { name: 'Instagram', icon: '📷', url: '#' },
+  { name: 'WhatsApp', icon: '💬', url: '#' },
+  { name: 'LinkedIn', icon: '💼', url: '#' }
+];
+
+const quickLinks = [
+  { name: 'Inicio', url: '#' },
+  { name: 'Categorías', url: '#categorias' },
+  { name: 'Favoritos', url: '#favoritos' },
+  { name: 'Contacto', url: '#contacto' }
+];
+---
+
+<footer class="bg-gray-900 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-12">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+      <!-- Logo y descripción -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <img src="/logo.png" alt="CYP Publicidad" class="h-8 w-8 rounded" />
+          <span class="text-xl font-semibold">CYP Publicidad</span>
+        </div>
+        <p class="text-gray-300 mb-4">
+          Somos especialistas en impresión y productos personalizados. 
+          Ayudamos a empresas y emprendedores a crear materiales promocionales 
+          de alta calidad que impulsen su marca.
+        </p>
+        <div class="flex gap-4">
+          {socialLinks.map((social) => (
+            <a href={social.url} class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-800 hover:bg-brand-accent transition-colors">
+              <span class="text-lg">{social.icon}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      
+      <!-- Enlaces rápidos -->
+      <div>
+        <h3 class="font-semibold mb-4">Enlaces rápidos</h3>
+        <ul class="space-y-2">
+          {quickLinks.map((link) => (
+            <li>
+              <a href={link.url} class="text-gray-300 hover:text-white transition-colors">
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <!-- Información de contacto -->
+      <div>
+        <h3 class="font-semibold mb-4">Contacto</h3>
+        <div class="space-y-2 text-gray-300">
+          <p>📞 +57 300 123 4567</p>
+          <p>📧 info@cyppublicidad.com</p>
+          <p>📍 Bogotá, Colombia</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-8 border-t border-gray-800 pt-8 text-center text-gray-400">
+      <p>&copy; 2024 CYP Publicidad. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #ac2c2c;
+  --color-brand-secondary: #dc9c9c;
+  --color-brand-accent: #ac2c24;
+  --color-brand-neutral: #791f1f;
+  --color-brand-dark: #712727;
+  
+  --color-gray-50: #F9FAFB;
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+}
+
+/* Asegurar que los colores de marca estén disponibles */
+.bg-brand-primary { background-color: var(--color-brand-primary); }
+.bg-brand-secondary { background-color: var(--color-brand-secondary); }
+.bg-brand-accent { background-color: var(--color-brand-accent); }
+.bg-brand-neutral { background-color: var(--color-brand-neutral); }
+.bg-brand-dark { background-color: var(--color-brand-dark); }
+
+.text-brand-primary { color: var(--color-brand-primary); }
+.text-brand-secondary { color: var(--color-brand-secondary); }
+.text-brand-accent { color: var(--color-brand-accent); }
+.text-brand-neutral { color: var(--color-brand-neutral); }
+.text-brand-dark { color: var(--color-brand-dark); }
+
+.border-brand-primary { border-color: var(--color-brand-primary); }
+.border-brand-secondary { border-color: var(--color-brand-secondary); }
+.border-brand-accent { border-color: var(--color-brand-accent); }
+.border-brand-neutral { border-color: var(--color-brand-neutral); }
+.border-brand-dark { border-color: var(--color-brand-dark); }

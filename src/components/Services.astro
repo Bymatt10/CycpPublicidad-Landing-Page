@@ -1,0 +1,131 @@
+---
+interface Service {
+  name: string;
+  description: string;
+  icon: string;
+  features: string[];
+  price?: string;
+}
+
+const services: Service[] = [
+  {
+    name: 'Broches Publicitarios',
+    description: 'Diseños únicos para broches de diferentes tamaños y estilos',
+    icon: '🎯',
+    features: [
+      'Tamaños: 2.2cm, 3.2cm, 4.4cm, 5.5cm, 7.5cm, 8.5cm, 10cm',
+      'Diseño personalizado incluido',
+      'Alta calidad fotográfica',
+      'Múltiples acabados disponibles'
+    ],
+    price: 'Desde $2.50'
+  },
+  {
+    name: 'Tarjetas de Presentación',
+    description: 'Tarjetas profesionales que destacan tu marca personal',
+    icon: '💼',
+    features: [
+      'Diseño corporativo moderno',
+      'Impresión a una o dos caras',
+      'Acabados especiales (foil, relieve)',
+      'Papeles premium disponibles'
+    ],
+    price: 'Desde $15.000'
+  },
+  {
+    name: 'Stickers y Vinilos',
+    description: 'Adhesivos personalizados para cualquier superficie',
+    icon: '🏷️',
+    features: [
+      'Vinilos resistentes al agua',
+      'Corte troquelado preciso',
+      'Ideal para vehículos y vidrios',
+      'Diferentes tamaños y cantidades'
+    ],
+    price: 'Desde $8.000'
+  },
+  {
+    name: 'Banners y Rótulos',
+    description: 'Material promocional de gran formato',
+    icon: '📢',
+    features: [
+      'Banners roll-up profesionales',
+      'Rótulos para eventos',
+      'Impresión de alta resolución',
+      'Estructuras incluidas'
+    ],
+    price: 'Desde $45.000'
+  },
+  {
+    name: 'Material Corporativo',
+    description: 'Todo lo que necesitas para tu empresa',
+    icon: '🏢',
+    features: [
+      'Papelería corporativa',
+      'Agendas personalizadas',
+      'Cajas y empaques',
+      'Material promocional'
+    ],
+    price: 'Desde $25.000'
+  },
+  {
+    name: 'Diseño Web',
+    description: 'Sitios web modernos y responsivos',
+    icon: '💻',
+    features: [
+      'Diseño UX/UI profesional',
+      'Sitios responsivos',
+      'Optimización SEO',
+      'Mantenimiento incluido'
+    ],
+    price: 'Desde $500.000'
+  }
+];
+---
+
+<section id="servicios" class="bg-white py-16">
+  <div class="mx-auto max-w-7xl px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-brand-primary mb-4">Mis Servicios</h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        Ofrezco servicios completos de diseño gráfico y personalización. Desde conceptos iniciales hasta el producto final, 
+        trabajo contigo para crear diseños únicos que representen perfectamente tu marca.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {services.map((service) => (
+        <div class="group bg-white rounded-2xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:border-brand-secondary">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-brand-primary to-brand-accent rounded-full flex items-center justify-center">
+              <span class="text-2xl">{service.icon}</span>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 group-hover:text-brand-primary transition-colors">
+                {service.name}
+              </h3>
+              {service.price && (
+                <p class="text-brand-accent font-semibold">{service.price}</p>
+              )}
+            </div>
+          </div>
+          
+          <p class="text-gray-600 mb-4">{service.description}</p>
+          
+          <ul class="space-y-2">
+            {service.features.map((feature) => (
+              <li class="flex items-center gap-2 text-sm text-gray-600">
+                <span class="w-2 h-2 bg-brand-accent rounded-full"></span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          
+          <button class="mt-6 w-full bg-brand-primary text-white py-2 px-4 rounded-lg hover:bg-brand-neutral transition-colors font-semibold">
+            Solicitar cotización
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

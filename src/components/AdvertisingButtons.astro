@@ -1,0 +1,149 @@
+---
+interface ButtonSize {
+  size: string;
+  diameter: string;
+  design: string;
+  description: string;
+}
+
+const buttonSizes: ButtonSize[] = [
+  {
+    size: "2.2 cm",
+    diameter: "w-16 h-16",
+    design: "bg-gradient-to-br from-blue-900 to-blue-600",
+    description: "Botón pequeño para eventos"
+  },
+  {
+    size: "3.2 cm", 
+    diameter: "w-20 h-20",
+    design: "bg-white border-2 border-green-400",
+    description: "Botón mediano para promociones"
+  },
+  {
+    size: "4.4 cm",
+    diameter: "w-24 h-24", 
+    design: "bg-gray-100 border-2 border-gray-300",
+    description: "Botón estándar para empresas"
+  },
+  {
+    size: "5.5 cm",
+    diameter: "w-28 h-28",
+    design: "bg-blue-200 border-2 border-blue-400",
+    description: "Botón grande para eventos"
+  },
+  {
+    size: "7.5 cm",
+    diameter: "w-32 h-32",
+    design: "bg-yellow-100 border-2 border-yellow-400",
+    description: "Botón extra grande para promociones"
+  },
+  {
+    size: "8.5 cm",
+    diameter: "w-36 h-36",
+    design: "bg-gradient-to-br from-blue-300 to-blue-500",
+    description: "Botón promocional premium"
+  },
+  {
+    size: "10 cm",
+    diameter: "w-40 h-40",
+    design: "bg-gradient-to-br from-blue-400 to-blue-600",
+    description: "Botón gigante para eventos especiales"
+  }
+];
+---
+
+<section class="bg-white py-16">
+  <div class="mx-auto max-w-7xl px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-brand-primary mb-4">Diferentes Medidas de Botones Publicitarios</h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        Ofrecemos botones publicitarios en diversos tamaños (2.2 cm, 3.2 cm, 4.4 cm, 5.5 cm, 7.5 cm, 8.5 cm, 10 cm). 
+        Puedes proporcionarnos tus diseños en JPG o PDF, o nuestros diseñadores pueden ayudarte. 
+        <strong>Altísima calidad y full color calidad fotográfica.</strong>
+      </p>
+    </div>
+
+    <!-- Botones publicitarios -->
+    <div class="flex flex-wrap justify-center items-end gap-8 mb-12">
+      {buttonSizes.map((button) => (
+        <div class="flex flex-col items-center group">
+          <div class={`${button.diameter} ${button.design} rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center relative overflow-hidden group-hover:scale-105`}>
+            <!-- Diseños específicos para cada botón -->
+            {button.size === "2.2 cm" && (
+              <div class="text-center">
+                <div class="text-white text-xs font-bold leading-tight">WHATEVERLIFE<br/>AMBASSADOR</div>
+                <div class="text-blue-300 text-lg font-bold mt-1">W</div>
+              </div>
+            )}
+            {button.size === "3.2 cm" && (
+              <div class="text-center">
+                <div class="text-green-600 text-2xl">👹</div>
+                <div class="text-pink-500 text-xs">🎉</div>
+              </div>
+            )}
+            {button.size === "4.4 cm" && (
+              <div class="text-center">
+                <div class="text-gray-800 text-sm font-bold">FREELANCE</div>
+                <div class="text-gray-600 text-xs mt-1">~ ~</div>
+              </div>
+            )}
+            {button.size === "5.5 cm" && (
+              <div class="text-center">
+                <div class="text-blue-800 text-xl font-bold">50</div>
+                <div class="text-blue-700 text-xs">DESIGNS</div>
+              </div>
+            )}
+            {button.size === "7.5 cm" && (
+              <div class="text-center">
+                <div class="text-yellow-600 text-3xl">👶</div>
+                <div class="text-pink-500 text-xs">💤</div>
+              </div>
+            )}
+            {button.size === "8.5 cm" && (
+              <div class="text-center">
+                <div class="text-blue-600 text-4xl">🏖️</div>
+                <div class="text-green-600 text-xs">TROPICAL</div>
+              </div>
+            )}
+            {button.size === "10 cm" && (
+              <div class="text-center">
+                <div class="text-blue-600 text-5xl">🐬</div>
+                <div class="text-blue-800 text-xs">OCEAN</div>
+              </div>
+            )}
+          </div>
+          <span class="text-brand-accent font-semibold text-sm mt-2">{button.size}</span>
+          <span class="text-gray-500 text-xs text-center mt-1 max-w-20">{button.description}</span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Información adicional -->
+    <div class="bg-gradient-to-r from-brand-primary/10 to-brand-accent/10 rounded-2xl p-8 text-center">
+      <h3 class="text-xl font-bold text-brand-primary mb-4">Características de nuestros botones</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center mb-3">
+            <span class="text-white text-xl">🎨</span>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-2">Diseño Personalizado</h4>
+          <p class="text-gray-600 text-sm">Creamos diseños únicos para tu marca</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center mb-3">
+            <span class="text-white text-xl">✨</span>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-2">Alta Calidad</h4>
+          <p class="text-gray-600 text-sm">Impresión fotográfica de máxima calidad</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center mb-3">
+            <span class="text-white text-xl">⚡</span>
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-2">Entrega Rápida</h4>
+          <p class="text-gray-600 text-sm">Producción y entrega en tiempo récord</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
